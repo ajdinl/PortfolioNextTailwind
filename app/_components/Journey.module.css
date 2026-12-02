@@ -2,8 +2,6 @@
 
 .journey {
   position: relative;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   /* html has scroll-padding-top: 5rem, this lands the section right under the 4rem nav */
   scroll-margin-top: -1rem;
 }

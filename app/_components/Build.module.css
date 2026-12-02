@@ -6,8 +6,6 @@
 
 .build {
   position: relative;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .panel,

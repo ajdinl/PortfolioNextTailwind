@@ -53,13 +53,6 @@
     scroll-padding-top: 5rem;
   }
 
-  /* A scroll that ends near the start of a section settles on it, slow scrolling stays free. */
-  @media screen and (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-snap-type: y proximity;
-    }
-  }
-
   body {
     @apply bg-paper text-ink font-sans antialiased;
     background-image: radial-gradient(rgb(var(--ink) / 0.06) 1px, transparent 1px);
@@ -160,25 +153,58 @@
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
+/*
+  Scroll-in motion, driven by Motion.jsx. html[data-build] is only set when JS runs and motion is allowed,
+  so without it everything renders in its final state.
+*/
+
+/* A heading line clips its content, the padding keeps serif descenders and italic overhangs out of the clip. */
+.mask-line {
+  display: block;
+  overflow: clip;
+  padding: 0.08em 0.2em 0.14em 0;
+  margin: -0.08em -0.2em -0.14em 0;
+}
+
+.mask-line > span {
+  display: block;
+}
+
+@media screen {
+  html[data-build] [data-split] .mask-line > span {
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--line, 0) * 90ms);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  html[data-build] [data-split]:not(.is-in) .mask-line > span {
+    transform: translateY(110%);
+  }
+
+  html[data-build] .reveal {
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--stagger, 0) * 90ms);
+  }
+
+  html[data-build] .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  html[data-build] [data-timeline] {
+    transition: transform 0.35s ease-out;
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
+/* Experience timeline dots fill in as the scroll-drawn line reaches them. */
+.timeline-dot {
+  transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.timeline-dot.is-lit {
+  background-color: rgb(var(--accent));
+  transform: translateX(-5px) scale(1.25);
 }
 
 /* Reading progress along the bottom edge of the sticky nav. */
@@ -268,6 +294,7 @@
   .rise {
     animation: none;
   }
+
 
   .cv-fit {
     height: auto !important;

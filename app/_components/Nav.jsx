@@ -1,4 +1,5 @@
 import ThemeToggle from './ThemeToggle'
+import NavLinks from './NavLinks'
 import { DownloadIcon } from './Icons'
 
 const links = [
@@ -25,15 +26,7 @@ export default function Nav({ info }) {
           <span className='hidden text-sm font-medium sm:block'>{info.fullName}</span>
         </a>
         <div className='flex items-center gap-2'>
-          <ul className='mr-2 hidden items-center gap-1 text-sm text-muted md:flex'>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className='rounded-full px-3 py-2 transition hover:text-ink'>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NavLinks links={links} />
           <a href={info.cv} download className='btn-ghost hidden h-9 px-4 sm:inline-flex'>
             <DownloadIcon className='h-4 w-4' />
             CV

@@ -4,7 +4,7 @@ import { highlightText } from './highlightText'
 function Role({ role }) {
   return (
     <div className='avoid-break relative pl-6 md:pl-8 print:pl-0'>
-      <span className='absolute left-0 top-2 h-2.5 w-2.5 -translate-x-[5px] rounded-full border-2 border-accent bg-paper print:hidden' />
+      <span data-dot className='timeline-dot absolute left-0 top-2 h-2.5 w-2.5 -translate-x-[5px] rounded-full border-2 border-accent bg-paper print:hidden' />
       <div className='flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1'>
         <h4 className='text-lg font-medium print:text-sm print:font-semibold'>{role.title}</h4>
         <p className='font-mono text-xs uppercase tracking-wider text-faint'>{role.period}</p>
@@ -45,7 +45,8 @@ export default function Experience({ career }) {
                 )}
               </h3>
             </div>
-            <div className='space-y-10 border-l border-ink/10 md:col-span-9 print:space-y-2 print:border-0'>
+            <div className='relative space-y-10 border-l border-ink/10 md:col-span-9 print:space-y-2 print:border-0'>
+              <span aria-hidden data-timeline className='absolute -left-px top-0 h-full w-px origin-top scale-y-0 bg-accent print:hidden' />
               {job.roles.map((role) => (
                 <Role key={role.title + role.period} role={role} />
               ))}

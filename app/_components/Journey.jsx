@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import StackScene from './StackScene'
+import MaskLine from './MaskLine'
 import styles from './Journey.module.css'
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
@@ -158,7 +159,9 @@ export default function Journey({ path }) {
         <div className='mx-auto grid h-full w-full max-w-page grid-rows-[auto_minmax(0,1fr)_auto] px-5 pb-5 pt-6 md:px-8 md:pb-8 md:pt-10 lg:grid-cols-12 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-10 lg:py-12'>
           <div className='lg:col-span-5'>
             <p className='eyebrow'>01 / Path</p>
-            <h2 className='mt-3 font-display text-3xl leading-none tracking-tight sm:text-4xl md:text-6xl'>From pixel to database</h2>
+            <h2 data-split className='mt-3 font-display text-3xl leading-none tracking-tight sm:text-4xl md:text-6xl'>
+              <MaskLine>From pixel to database</MaskLine>
+            </h2>
             <p className='mt-4 hidden max-w-sm text-muted lg:block'>
               I started on the frontend and kept going down the stack, one layer at a time.
             </p>

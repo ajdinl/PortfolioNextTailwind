@@ -44,7 +44,7 @@ export default function Hero({ info, highlights }) {
 
           <div className={`${build.buttons} rise mt-9 flex flex-wrap items-center gap-3 print:hidden`} style={{ '--i': 4 }} data-line='2' data-build-target='buttons'>
             <div className='flex w-full gap-3 sm:w-auto'>
-              <a href={`mailto:${info.email}`} className='btn-primary flex-1 sm:flex-none'>
+              <a href={`mailto:${info.email}`} className='btn-primary flex-1 sm:flex-none' data-magnetic='0.3'>
                 <MailIcon className='h-4 w-4' />
                 Email me
               </a>

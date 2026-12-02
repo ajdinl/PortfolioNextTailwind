@@ -9,6 +9,7 @@ import About from '@components/About'
 import Contact from '@components/Contact'
 import Footer from '@components/Footer'
 import Spotlight from '@components/Spotlight'
+import Motion from '@components/Motion'
 import db from '@/db.json'
 
 const buildScript = "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-build','')"
@@ -52,6 +53,7 @@ export default function Page() {
       </main>
       <Footer info={info} />
       <Spotlight />
+      <Motion />
     </>
   )
 }
